@@ -1,32 +1,39 @@
 class Solution {
 public:
-    bool dfs(int src,vector<int> &visited,int &destination,vector<vector<int>> &adj){
-        visited[src]=true;
-        if(src==destination){
+    vector<int> par,rank;
+
+    void unionByRank(int a,int b){
+        int parA=find(a);
+        int parB=find(b);
+        if(rank[parA]==rank[parB]){
+            par[parB]=parA;
+            rank[parA]++;
+        }else if(rank[parA]> rank[parB]){
+            par[parB]=parA;
+        }else{
+            par[parA]=parB;
+        }
+    }
+
+    int find(int x){
+        if(x==par[x]){
+            return x;
+        }
+        return par[x]= find(par[x]);
+    }
+
+    bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
+        par.resize(n);
+        rank.resize(n,0);
+        for(int i=0;i<n;i++){
+            par[i]=i;
+        }
+        for(auto &edge:edges){
+            unionByRank(edge[0],edge[1]);
+        }
+        if(find(source)==find(destination)){
             return true;
         }
-        for(int v:adj[src]){
-            if(!visited[v]){
-                if(dfs(v,visited,destination,adj)){
-                    return true;
-                }
-            }
-        }
         return false;
-
-    }
-    bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
-        vector<int> visited(n,false);
-        vector<vector<int>> adj(n);
-        for(auto &edge:edges){
-            int u=edge[0];
-            int v=edge[1];
-
-            adj[u].push_back(v);
-            adj[v].push_back(u);
-        }
-
-        return dfs(source,visited,destination,adj);
-
     }
 };
