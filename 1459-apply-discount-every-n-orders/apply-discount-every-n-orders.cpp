@@ -14,7 +14,7 @@ public:
         cnt++;
         double total=0;
         for(int i=0;i<product.size();i++){
-            total+=store[product[i]]*amount[i];
+            total+=1LL *store[product[i]]*amount[i];
         }
         if(cnt%n == 0){
             total= total * ((100-discount)/100.0);
