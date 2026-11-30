@@ -6,7 +6,7 @@ public:
     double dis;
     Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
         number=n;
-        dis=100-discount;
+        dis=(100.0-discount)/100;
         for(int i=0;i<products.size();i++){
             store[products[i]]=prices[i];
         }
@@ -19,7 +19,7 @@ public:
             total+=store[product[i]]*amount[i];
         }
         if(times%number == 0){
-            return (dis*total)/100;
+            return dis*total;
         }else{
             return total;
         }
