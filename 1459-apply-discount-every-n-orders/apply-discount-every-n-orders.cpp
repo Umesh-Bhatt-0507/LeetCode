@@ -1,28 +1,25 @@
 class Cashier {
 public:
     unordered_map<int,int> store;
-    int times=0;
-    int number;
-    double dis;
+    int n,discount,cnt=0;
     Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
-        number=n;
-        dis=(100.0-discount)/100;
+        this->n=n;
+        this->discount=discount;
         for(int i=0;i<products.size();i++){
             store[products[i]]=prices[i];
         }
     }
     
     double getBill(vector<int> product, vector<int> amount) {
-        times++;
+        cnt++;
         double total=0;
         for(int i=0;i<product.size();i++){
             total+=store[product[i]]*amount[i];
         }
-        if(times%number == 0){
-            return dis*total;
-        }else{
-            return total;
+        if(cnt%n == 0){
+            total= total * ((100-discount)/100.0);
         }
+        return total;
     }
 };
 
