@@ -36,6 +36,7 @@ public:
         // int result=total(0,0,n-1,grid,dp);
         // return result;
 
+
         // Tabulation
         // m=grid.size();
         // n=grid[0].size();
@@ -77,6 +78,7 @@ public:
         // }
         // return dp[0][0][n-1];
 
+
         // Space Optimization
         m=grid.size();
         n=grid[0].size();
@@ -116,7 +118,7 @@ public:
                     curr[j1][j2]=maxi;
                 }
             }
-            prev=curr;
+            prev.swap(curr);
         }
         return prev[0][n-1];
     }
