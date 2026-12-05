@@ -14,12 +14,14 @@ public:
                 st.push(s[i]);
             }
         }
-        string ans="";
-        while(!st.empty()){
-            ans+=st.top();
+        int size=st.size();
+        // string ans="";
+        string ans(size,' ');
+        for(int i=0;i<size;i++){
+            ans[size-i-1]=st.top();
             st.pop();
         }
-        reverse(ans.begin(),ans.end());
+        // reverse(ans.begin(),ans.end());
         return ans;
     }
 };
