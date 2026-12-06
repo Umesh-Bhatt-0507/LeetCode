@@ -57,17 +57,9 @@ public:
     vector<vector<int>> makePath(){
         vector<vector<int>> answer;
         dfs(findFirstNode());
-
-        // reverse(path.begin(),path.end());
-        // for(int i=0;i<path.size()-1;i++){
-        //     vector<int> v(2,0);
-        //     answer.push_back({path[i],path[i+1]});
-        // }
-
-        int n=path.size()-1;
+        reverse(path.begin(),path.end());
         for(int i=0;i<path.size()-1;i++){
-            vector<int> v(2,0);
-            answer.push_back({path[n-i],path[n-i-1]});
+            answer.push_back({path[i],path[i+1]});
         }
         return answer;
     }
