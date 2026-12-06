@@ -39,23 +39,21 @@ public:
         path.push_back(u);
     }
 
-    void makePath(vector<vector<int>> &answer){
+    vector<vector<int>> makePath(){
+        vector<vector<int>> answer;
         dfs(findFirstNode());
         reverse(path.begin(),path.end());
         for(int i=0;i<path.size()-1;i++){
             vector<int> v(2,0);
-            // v[0]=path[i];
-            // v[1]=path[i+1];
             answer.push_back({path[i],path[i+1]});
         }
+        return answer;
     }
     
     vector<vector<int>> validArrangement(vector<vector<int>>& pairs) {
         for(auto &edge:pairs){
             addEdge(edge[0],edge[1]);
         }
-        vector<vector<int>> answer;
-        makePath(answer);
-        return answer;
+        return makePath();
     }
 };
