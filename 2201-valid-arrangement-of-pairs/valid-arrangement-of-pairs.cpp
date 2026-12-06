@@ -1,5 +1,6 @@
 class Solution {
 public:
+    int edges;
     unordered_map<int,vector<int>> g;
     unordered_map<int,int> degree;
     vector<int> path;
@@ -33,6 +34,7 @@ public:
         // path.push_back(u);
 
         vector<int> store;
+        store.reserve(2*edges);
         store.push_back(u);
 
         while(!store.empty()){
@@ -50,6 +52,7 @@ public:
 
     vector<vector<int>> makePath(){
         vector<vector<int>> answer;
+        answer.reserve(edges);
         dfs(findFirstNode());
         reverse(path.begin(),path.end());
         for(int i=0;i<path.size()-1;i++){
@@ -59,6 +62,9 @@ public:
     }
     
     vector<vector<int>> validArrangement(vector<vector<int>>& pairs) {
+        edges=pairs.size();
+        g.reserve(edges);
+        degree.reserve(2*edges);
         for(auto &edge:pairs){
             addEdge(edge[0],edge[1]);
         }
