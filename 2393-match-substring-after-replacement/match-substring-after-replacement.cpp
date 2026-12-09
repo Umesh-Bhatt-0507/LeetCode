@@ -50,6 +50,7 @@ class Solution {
 public:
     int subSize;
     unordered_map<char,unordered_set<char>> mp;
+
     bool check(string sub,string x){ 
         for(int i=0;i<subSize;i++){
             if(sub[i]!= x[i] && !mp[sub[i]].count(x[i])){
@@ -67,15 +68,10 @@ public:
             mp[mapping[0]].insert(mapping[1]);
         }
 
-        // Checking for substring
         for(int i=0;i<=n-subSize;i++){
-            if(sub[0]==s[i] && check(sub,s.substr(i,subSize)) ){
-                return true;
-            }else if(mp.count(sub[0])){
-                for(char c:mp[sub[0]]){
-                    if(c==s[i] && check(sub,s.substr(i,subSize)) ){
-                        return true;
-                    }
+            if( sub[0]==s[i] || mp[sub[0]].count(s[i]) ){
+                if(check(sub,s.substr(i,subSize))){
+                    return true; 
                 }
             }
         }
