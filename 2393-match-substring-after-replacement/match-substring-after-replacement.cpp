@@ -51,9 +51,9 @@ public:
     int subSize;
     unordered_map<char,unordered_set<char>> mp;
 
-    bool check(string sub,string x){ 
+    bool check(string &sub,string x,int idx){ 
         for(int i=0;i<subSize;i++){
-            if(sub[i]!= x[i] && !mp[sub[i]].count(x[i])){
+            if(sub[i]!= x[i+idx] && !mp[sub[i]].count(x[i+idx])){
                 return false;
             }
         }
@@ -70,7 +70,7 @@ public:
 
         for(int i=0;i<=n-subSize;i++){
             if( sub[0]==s[i] || mp[sub[0]].count(s[i]) ){
-                if(check(sub,s.substr(i,subSize))){
+                if(check(sub,s,i)){
                     return true; 
                 }
             }
