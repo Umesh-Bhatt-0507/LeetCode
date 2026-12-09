@@ -50,8 +50,7 @@ class Solution {
 public:
     int subSize;
     unordered_map<char,unordered_set<char>> mp;
-
-    bool check(string &sub,string x,int idx){ 
+    bool check(string &sub,string &x,int idx){ 
         for(int i=0;i<subSize;i++){
             if(sub[i]!= x[i+idx] && !mp[sub[i]].count(x[i+idx])){
                 return false;
@@ -59,15 +58,13 @@ public:
         }
         return true;
     }
-
     bool matchReplacement(string s, string sub, vector<vector<char>>& mappings) {
         int n=s.size();
         subSize=sub.size();
-
+        if(subSize>n) return false;
         for(auto &mapping:mappings){
             mp[mapping[0]].insert(mapping[1]);
         }
-
         for(int i=0;i<=n-subSize;i++){
             if( sub[0]==s[i] || mp[sub[0]].count(s[i]) ){
                 if(check(sub,s,i)){
