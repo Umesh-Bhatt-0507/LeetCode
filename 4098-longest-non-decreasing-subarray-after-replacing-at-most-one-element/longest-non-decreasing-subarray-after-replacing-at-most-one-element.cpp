@@ -1,9 +1,9 @@
 class Solution {
 public:
     int longestSubarray(vector<int>& nums) {
+        int i=0;
         int n= nums.size();
         int prevSubarrayLen=0;
-        int i=0;
         int result= 1;
         while(i<n){
             int j=i;
