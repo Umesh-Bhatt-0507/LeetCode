@@ -11,11 +11,12 @@ public:
                 j++;
             }
             int currlen=j-i+1;
-            if(currlen==n){
-                len=max(currlen,len);
-            }else{
-                len=max(currlen+1,len);
-            }
+            len=max(len,min(currlen+1,n));
+            // if(currlen==n){
+            //     len=max(currlen,len);
+            // }else{
+            //     len=max(currlen+1,len);
+            // }
             bool checkLeft= i-2>=0 && nums[i]>=nums[i-2];
             bool checkRight= i-1>=0 && i+1<n && nums[i-1]<=nums[i+1];
             if(checkLeft || checkRight){
