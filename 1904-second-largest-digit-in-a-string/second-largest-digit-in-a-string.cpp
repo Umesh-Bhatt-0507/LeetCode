@@ -4,7 +4,7 @@ public:
         int fl=-1;
         int sl=-1;
         for(char c:s){
-            int val=int(c)-48;
+            int val=c-'0';
             if(val<=9){
                 if(val >fl){ sl=fl; fl=val; }
                 else if(val<fl && val>sl) sl=val;
