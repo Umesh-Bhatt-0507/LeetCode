@@ -4,10 +4,9 @@ public:
         int fl=-1;
         int sl=-1;
         for(char c:s){
-            int val=c-'0';
-            if(val<=9){
-                if(val >fl){ sl=fl; fl=val; }
-                else if(val<fl && val>sl) sl=val;
+            if(c-'0'<=9){
+                if(c-'0' >fl){ sl=fl; fl=c-'0'; }
+                else if(c-'0'<fl && c-'0'>sl) sl=c-'0';
             }
         }
         return sl;
